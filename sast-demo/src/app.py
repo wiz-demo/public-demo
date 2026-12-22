@@ -51,5 +51,11 @@ def direct_inject():
     return f"<pre>{exec_output}</pre>"
 
 
+@app.route("/fetch")
+def fetch():
+    url = request.args.get("url")
+    response = requests.get(url)
+    return response.text
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0')
